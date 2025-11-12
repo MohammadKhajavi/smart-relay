@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Relay v1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; text-align: center; background: #f0f0f0; padding-top: 40px; }
+    h1 { color: #333; }
+    h2 { color: #444; }
+    .switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+      background: #ccc; transition: .4s; border-radius: 34px; }
+    .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px;
+      bottom: 4px; background: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background: #4CAF50; }
+    input:checked + .slider:before { transform: translateX(26px); }
+  </style>
+</head>
+<body>
+  <h1>Smart Relay v1</h1>
+
+  <h2>Relay 1</h2>
+  <label class="switch">
+    <input type="checkbox" id="relay1" onchange="toggleRelay(1)">
+    <span class="slider"></span>
+  </label>
+
+  <h2>Relay 2</h2>
+  <label class="switch">
+    <input type="checkbox" id="relay2" onchange="toggleRelay(2)">
+    <span class="slider"></span>
+  </label>
+
+  <script>
+    const espIP = "http://192.168.1.10"; // IP دستگاه شما
+
+    function toggleRelay(relay) {
+      fetch(`${espIP}/toggle${relay}`)
+        .then(response => response.json())
+        .then(data => console.log(data))
+        .catch(err => alert("ارتباط با ESP برقرار نشد"));
+    }
+  </script>
+</body>
+</html>
